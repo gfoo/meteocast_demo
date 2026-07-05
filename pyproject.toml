@@ -1,0 +1,39 @@
+[project]
+name = "meteocast-demo"
+version = "0.1.0"
+description = "Petit projet démo qui utilise la librairie meteocast pour afficher la météo courante ou les prévisions d'une ville."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "meteocast",
+]
+
+[project.scripts]
+meteocast-demo = "meteocast_demo.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# ---------------------------------------------------------------------------
+# Résolution des dépendances
+#
+# Index par défaut : PyPI. On ajoute un index Artifactory (JFrog) qui est
+# interrogé EN PREMIER. Avec la stratégie par défaut de uv (first-index) :
+#   - si le paquet existe sur l'Artifactory -> résolu depuis l'Artifactory ;
+#   - si le nom n'y est pas du tout         -> fallback automatique sur PyPI.
+# (Le fallback se fait sur l'absence du NOM, pas d'une version précise : si
+#  l'Artifactory a le paquet mais dans une vieille version, uv n'ira pas
+#  chercher une version plus récente sur PyPI.)
+#
+# ==> Il ne reste plus qu'à renseigner l'URL (host/repo) et les credentials.
+#     NB: tant que l'URL est un placeholder, `uv sync`/`uv lock` échoue, car
+#     cet index est contacté à la résolution.
+# ---------------------------------------------------------------------------
+[[tool.uv.index]]
+name = "artifactory"
+url = "https://artifactory.example.com/artifactory/api/pypi/REPO/simple/"  # TODO: renseigner host/repo
+
+# Authentification Artifactory (à exporter dans l'environnement) :
+#   export UV_INDEX_ARTIFACTORY_USERNAME="<user>"
+#   export UV_INDEX_ARTIFACTORY_PASSWORD="<token>"
