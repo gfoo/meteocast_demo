@@ -30,9 +30,12 @@ build-backend = "hatchling.build"
 #     NB: tant que l'URL est un placeholder, `uv sync`/`uv lock` échoue, car
 #     cet index est contacté à la résolution.
 # ---------------------------------------------------------------------------
-[[tool.uv.index]]
-name = "artifactory"
-url = "https://artifactory.example.com/artifactory/api/pypi/REPO/simple/"  # TODO: renseigner host/repo
+# Décommenter et renseigner l'URL réelle pour activer l'index Artifactory.
+# (Laissé en commentaire tant que la config n'est pas disponible : un index
+#  live avec une URL placeholder ferait échouer `uv sync`/`uv lock`.)
+# [[tool.uv.index]]
+# name = "artifactory"
+# url = "https://artifactory.example.com/artifactory/api/pypi/REPO/simple/"  # TODO: renseigner host/repo
 
 # Authentification Artifactory (à exporter dans l'environnement) :
 #   export UV_INDEX_ARTIFACTORY_USERNAME="<user>"

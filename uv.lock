@@ -111,15 +111,15 @@ wheels = [
 
 [[package]]
 name = "meteocast"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "httpx" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/60/0d/e56fa746a32b94fda8ce5ce6382e0b78536b96c21ca303d168f4ac4f4507/meteocast-0.1.0.tar.gz", hash = "sha256:aba51f241d0c043144c09df3edef1bd8da5d268665cc3dd4b86a3ce8c5b545e2", size = 13364, upload-time = "2026-07-05T14:16:11.657Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/be/74/2785ce995407448fc52bbcb2892a119a2d4c0cb8c4a3101f76fd81f23747/meteocast-0.2.0.tar.gz", hash = "sha256:813c6aeb15713d6a04b4aa6517630710ff813b45f411b395f543421d90d5426e", size = 17696, upload-time = "2026-07-05T18:02:55.541Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a7/64/91eda78e5ca3d179efe097b7f470d1571a8d54fdba45b53400af98e91e6c/meteocast-0.1.0-py3-none-any.whl", hash = "sha256:a5f3db9fe6bad5d948e068d7dbdb2f36eb3e676f15aaee11910e213858aafeb5", size = 6547, upload-time = "2026-07-05T14:16:10.679Z" },
+    { url = "https://files.pythonhosted.org/packages/ec/08/d9f57701afc4ed2e3da04f17523225a1cda3dc58c80634a430b353f8e6d3/meteocast-0.2.0-py3-none-any.whl", hash = "sha256:0ac5e7770205c5aac5ee86788ee8ae3864f33e2d6288567d67eb2ba51fe88d28", size = 11725, upload-time = "2026-07-05T18:02:54.732Z" },
 ]
 
 [[package]]
