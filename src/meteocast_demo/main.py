@@ -13,6 +13,7 @@ import argparse
 import sys
 
 from meteocast import get_current, get_forecast
+from meteocast.errors import MeteocastError
 
 
 def _ask_city(city: str | None) -> str:
@@ -33,9 +34,12 @@ def _show_current(city: str) -> None:
 
 def _show_forecast(city: str, days: int) -> None:
     forecast = get_forecast(city, days=days)
-    print(f"Prévisions pour {city} ({days} jours) :")
+    print(f"Prévisions pour {forecast.location} ({days} jours) :")
     for day in forecast.daily:
-        print(f"  {day.temperature_c} °C, {day.description}")
+        print(
+            f"  {day.date} : {day.temperature_min_c}–{day.temperature_max_c} °C, "
+            f"{day.description}"
+        )
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -66,7 +70,7 @@ def main(argv: list[str] | None = None) -> None:
             _show_current(city)
         elif args.command == "forecast":
             _show_forecast(city, args.days)
-    except NotImplementedError as exc:
+    except MeteocastError as exc:
         print(f"meteocast : {exc}", file=sys.stderr)
         raise SystemExit(2)
 
